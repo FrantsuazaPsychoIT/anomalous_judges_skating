@@ -8,12 +8,14 @@ from tqdm.auto import tqdm
 # Load environment variables from .env file if it exists
 load_dotenv()
 
-# Paths
+# ========= 1. Пути до файлов ============
+
 PROJ_ROOT = Path(__file__).resolve().parents[1]
 logger.info(f"PROJ_ROOT path is: {PROJ_ROOT}")
 
 DATA_PATH = PROJ_ROOT / "data"
 
+## ========     1.1. Datasets     ============
 EXTERNAL_PATH = DATA_PATH / "external"
 INTERIM_PATH = DATA_PATH / "interim"
 
@@ -32,15 +34,24 @@ COMPARE_1_PATH = PROCESSED_PATH / "compare_anom_1.parquet"
 
 FINAL_PATH = DATA_PATH / "final"
 
-#MODELS_DIR = PROJ_ROOT / "models"
+## ========     1.1. Figs         ============
 
 FIGURES_PATH = PROJ_ROOT / "reports" / "figures"
-CORR_FIG_PATH = FIGURES_PATH / "Dist_corr_new"
-EXPLANATORY_FIG_PATH = FIGURES_PATH / "explanatory"
-JUDGES_DESCR_FIG_PATH = FIGURES_PATH / "judges"
-ANOMALY_FIGURES_PATH = FIGURES_PATH / "anomaly_description"
+FIG_EXPLANATORY_PATH = FIGURES_PATH / "explanatory"
+FIG_CORR_PATH_1 = FIGURES_PATH / "corr_boxplots_1"
+FIG_CORR_PATH_2 = FIGURES_PATH / "corr_boxplots_2"
+FIG_CORR_PATH_3 = FIGURES_PATH / "corr_histplots"
 
-# -------------------- HTTP / parser settings --------------------
+FIG_ANOM_PATH_1 = FIGURES_PATH / "anom_boxplots"
+FIG_ANOM_PATH_2 = FIGURES_PATH / "anom_lineplots_1"
+FIG_ANOM_PATH_3 = FIGURES_PATH / "anom_lineplots_2"
+FIG_ANOM_PATH_4 = FIGURES_PATH / "anom_histplots"
+
+
+ANOMALY_TOP_N_FIG_PATH = ANOMALY_FIGURES_PATH / "top_n"
+
+# ========= 2. HTTP / parser settings ============
+
 
 REQUEST_SLEEP: float = 0.2
 REQUEST_TIMEOUT: float = 30.0
@@ -50,12 +61,11 @@ DEFAULT_HEADERS: dict[str, str] = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 }
 
+# ========= 3. Variables ============
+
 CORR_TYPES = ("pearson", "kendall", "spearman")
 SCORE_TYPES = ("components", "technique")
 
-
-# If tqdm is installed, configure loguru with tqdm.write
-# https://github.com/Delgan/loguru/issues/135
 try:
     logger.remove()
     logger.add(lambda msg: tqdm.write(msg, end=""), colorize=True)
