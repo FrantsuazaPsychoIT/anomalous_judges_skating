@@ -25,8 +25,10 @@ EDGES_2_PATH = INTERIM_PATH / "graph" / "edges_2.parquet"
 GRAPH_2_PATH = INTERIM_PATH / "graph" / "graph_2.graphml"
 
 PROCESSED_PATH = DATA_PATH / "processed"
-WIDE_DF_PATH = PROCESSED_PATH / "wide_dataset.xlsx"
-LONG_DF_PATH = PROCESSED_PATH / "long_dataset.xlsx"
+WIDE_DF_PATH = INTERIM_PATH / "wide_dataset.xlsx"
+LONG_DF_PATH = INTERIM_PATH / "long_dataset.xlsx"
+ALL_STATS_PATH = INTERIM_PATH / "all_stats.parquet"
+NODES_2_PATH = INTERIM_PATH / "nodes_2.parquet"
 NODES_3_PATH = PROCESSED_PATH / "nodes_3.parquet"
 NODES_4_PATH = PROCESSED_PATH / "nodes_4.parquet"
 NODES_5_PATH = PROCESSED_PATH / "nodes_5_long.parquet"
@@ -43,12 +45,9 @@ FIG_CORR_PATH_2 = FIGURES_PATH / "corr_boxplots_2"
 FIG_CORR_PATH_3 = FIGURES_PATH / "corr_histplots"
 
 FIG_ANOM_PATH_1 = FIGURES_PATH / "anom_boxplots"
-FIG_ANOM_PATH_2 = FIGURES_PATH / "anom_lineplots_1"
-FIG_ANOM_PATH_3 = FIGURES_PATH / "anom_lineplots_2"
+FIG_ANOM_PATH_2 = FIGURES_PATH / "anom_lineplots"
+FIG_ANOM_PATH_3 = FIGURES_PATH / "anom_scatterplots"
 FIG_ANOM_PATH_4 = FIGURES_PATH / "anom_histplots"
-
-
-ANOMALY_TOP_N_FIG_PATH = ANOMALY_FIGURES_PATH / "top_n"
 
 # ========= 2. HTTP / parser settings ============
 
@@ -65,6 +64,13 @@ DEFAULT_HEADERS: dict[str, str] = {
 
 CORR_TYPES = ("pearson", "kendall", "spearman")
 SCORE_TYPES = ("components", "technique")
+
+COLOR =  "#0F2D69"
+COLORS = ['#e61e3c', '#009b64', '#7d50b9', '#0fa0d7']
+ANOMALY_PALETTE = {
+    False: "#C6C6C6",
+    True: '#e61e3c',
+}
 
 try:
     logger.remove()

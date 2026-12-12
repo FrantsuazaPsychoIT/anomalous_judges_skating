@@ -11,39 +11,31 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
-from collusion_judges.config import ANOMALY_FIGURES_PATH, CORR_TYPES, SCORE_TYPES
+from collusion_judges.config import (
+    FIG_ANOM_PATH_1, FIG_ANOM_PATH_2, FIG_ANOM_PATH_3, 
+    CORR_TYPES, SCORE_TYPES,
+    COLOR, COLORS, ANOMALY_PALETTE
+)
 
 
-CORR_TYPES = ("pearson", "kendall", "spearman")
-SCORE_TYPES = ("components", "technique")
+
 
 COLS_CORR_BASED = {
     "median": {
         "pearson": (
-            "fisher_mean",
-            "mad",
-            "rank_by_fisher_mean",
+            "fisher_mean", "mad", "rank_by_fisher_mean",
         ),
         "spearman": (
-            "mean",
-            "mad",
-            "rank_by_mean",
+            "mean", "mad", "rank_by_mean",
         ),
         "kendall": (
-            "mean",
-            "mad",
-            "rank_by_mean",
+            "mean", "mad", "rank_by_mean",
         ),
     },
 }
 
 ANOMALY_SCORE_COL = "anomaly_score_{corr}_comp_tech"
 TOP_10_COL = "top_10_anom_{corr}_comp_tech"
-
-ANOMALY_PALETTE = {
-    False: "#B8B8B8",
-    True: "#D62728",
-}
 
 
 # ---------------------------------------------------------------------
@@ -298,7 +290,7 @@ def anomaly_score_and_src(
     corr_types=CORR_TYPES,
     macro_stata: str = "median",
     params=COLS_CORR_BASED,
-    path: str | Path | None = ANOMALY_FIGURES_PATH,
+    path: str | Path | None = FIG_ANOM_PATH_3,
     trend: bool = True,
     fig_type: str = "scatter",
 ):
@@ -329,7 +321,7 @@ def anomaly_2d(
     corr_types=CORR_TYPES,
     macro_stata: str = "median",
     params=COLS_CORR_BASED,
-    path: str | Path | None = ANOMALY_FIGURES_PATH,
+    path: str | Path | None = FIG_ANOM_PATH_3,
 ):
     """Build two-dimensional feature plots with top-10 highlighted."""
     for corr in corr_types:
