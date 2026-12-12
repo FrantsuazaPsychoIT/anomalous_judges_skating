@@ -40,6 +40,7 @@ FINAL_PATH = DATA_PATH / "final"
 
 FIGURES_PATH = PROJ_ROOT / "reports" / "figures"
 FIG_EXPLANATORY_PATH = FIGURES_PATH / "explanatory"
+FIG_JUDGES_FEATURES = FIGURES_PATH  / 'judges_descr'
 FIG_CORR_PATH_1 = FIGURES_PATH / "corr_boxplots_1"
 FIG_CORR_PATH_2 = FIGURES_PATH / "corr_boxplots_2"
 FIG_CORR_PATH_3 = FIGURES_PATH / "corr_histplots"
